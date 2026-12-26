@@ -99,7 +99,8 @@ public class ExpenseParserTest {
                 "eurobank.json",
                 "google-wallet.json",
                 "paypal.json",
-                "revolut.json"
+                "revolut.json",
+                "worldline-greece.json"
         };
         for (String input : inputs) {
             String json = readAssetInput(input);

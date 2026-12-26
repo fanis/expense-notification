@@ -90,6 +90,21 @@ public class NotificationCaptureRobolectricTest {
     }
 
     @Test
+    public void worldlineConfirmationIsCapturedOnceAcrossItsNotificationAndDigest() {
+        String subject = "Transaction Confirmation from SAMPLE MERCHANT GR eshop - Order ID: 1234x000001";
+        assertEquals(1, ExpenseNotificationListener.capture(context, "com.google.android.gm", "Gmail",
+                "child-key", POSTED_AT, "noreply.worldline",
+                subject + "\n\u2713 SUCCESSFUL TRANSACTION\n12.34 EUR\nSAMPLE MERCHANT GR\nTransaction ID...", null));
+        assertEquals(0, ExpenseNotificationListener.capture(context, "com.google.android.gm", "Gmail",
+                "digest-key", POSTED_AT + 60_000, "2 new messages", "account@example.com",
+                lines("noreply.worldline\u2002" + subject + " \u2713 SUCCESSFUL TRANSACTION 12.34 EUR")));
+        List<Candidate> all = CandidateDb.getInstance(context).listAll();
+        assertEquals(1, all.size());
+        assertEquals("SAMPLE MERCHANT GR", all.get(0).merchant);
+        assertEquals("12.34", all.get(0).amount);
+    }
+
+    @Test
     public void digestLineDoesNotDuplicateTheReceiptsOwnNotification() {
         // The receipt arrives as its own notification first...
         int saved = ExpenseNotificationListener.capture(context, "com.google.android.gm", "Gmail",
