@@ -26,7 +26,7 @@ It is designed to keep your expense app as the system of record while removing m
 
 - Reads active payment notifications through Android notification access.
 - Watches configured notification packages and SMS senders from editable JSON input-source files.
-- Ships default input configs for Revolut, Google Wallet, PayPal receipt emails (via notifications from Gmail, Outlook, Samsung Email, and other well-known email apps), Alpha Bank, Bank of Cyprus, and Eurobank Cyprus.
+- Ships default input configs for Revolut, Google Wallet, PayPal receipt emails (via notifications from Gmail, Outlook, Samsung Email, and other well-known email apps), Worldline Greece online-shop payment confirmation emails (via the same email apps), Alpha Bank, Bank of Cyprus, and Eurobank Cyprus.
 - Parses likely expense candidates: amount, currency, merchant/payee, source app, payment method, timestamp.
 - Defaults card payments to the **Credit Card** payment method, but keeps a friendly Google Wallet card nickname from notifications like `€40.00 with Travel Card` when one is present.
 - Reads the expanded entries of stacked summary notifications too (InboxStyle email digests, MessagingStyle SMS conversation history), so a payment whose sender only appears inside a summary entry is still captured, and bank SMS missed while notification access was down are recovered from the conversation history. Recovered entries are deduplicated so a payment seen both as its own notification and as a summary entry is queued once.
