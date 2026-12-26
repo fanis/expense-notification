@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Add a bundled **Worldline Greece** input config that captures the "Transaction Confirmation from ... eshop" emails Worldline Greece (Cardlink) sends for online-shop payments, from the notifications of the same email apps as PayPal. Only successful transactions are captured. The payment method defaults to the credit card: the email's "Card Type" (e.g. IRIS) sits below the part shown in the notification.
+- Add a bundled **Worldline Greece** input config that captures the "Transaction Confirmation from ... eshop" emails Worldline Greece (Cardlink) sends for online-shop payments, from the notifications of the same email apps as PayPal. Only successful transactions are captured. The payment method is always suggested as Electronic Transfer, which suits IRIS payments: the email's "Card Type" sits below the part shown in the notification, so card payments can't be told apart.
 
 ## v1.5.3 - 2026-09-09
 - Capture money received in Revolut ("Sent you €20", with the sender as the notification title) as **income** instead of an expense. The Revolut config previously had a single catch-all amount rule with no notion of direction, so an incoming transfer was booked as a spend. A regex rule can now also read the currency from a bare symbol (€20), not just an ISO code, which is how Revolut writes it.

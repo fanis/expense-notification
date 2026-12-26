@@ -48,7 +48,7 @@
         "dotall"
       ],
       "output": {
-        "paymentMethod": "@packageDefault",
+        "paymentMethod": "Electronic Transfer",
         "category": "@keyword"
       }
     }
@@ -64,7 +64,7 @@
         "amount": "12.34",
         "currency": "EUR",
         "merchant": "SAMPLE MERCHANT GR",
-        "paymentMethod": "Credit Card",
+        "paymentMethod": "Electronic Transfer",
         "type": "EXPENSE"
       }
     },
@@ -78,7 +78,7 @@
         "amount": "12.34",
         "currency": "EUR",
         "merchant": "SAMPLE MERCHANT GR",
-        "paymentMethod": "Credit Card",
+        "paymentMethod": "Electronic Transfer",
         "type": "EXPENSE"
       }
     },
@@ -92,7 +92,7 @@
         "amount": "1234.56",
         "currency": "EUR",
         "merchant": "SAMPLE MERCHANT GR",
-        "paymentMethod": "Credit Card",
+        "paymentMethod": "Electronic Transfer",
         "type": "EXPENSE"
       }
     },
